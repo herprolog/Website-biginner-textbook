@@ -1,0 +1,1025 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HTMLの基本を初心者向けに解説。タグ、要素、属性、見出し、段落、リンク、画像、リスト、表の作り方を実践しながら学びます。">
+    <title>第1章 HTMLの基本を学ぼう | はじめてのWeb制作</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            <span>はじめてのWeb制作</span>
+        </a>
+        <span class="header-label">BEGINNER'S WEB DEVELOPMENT</span>
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="目次を開く" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<div class="page-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+            <p class="sidebar-heading">学習メニュー</p>
+            <a href="index.html" class="nav-link">トップページへ戻る</a>
+            <a href="chapter0.html" class="nav-link">第0章 Web制作の準備</a>
+
+            <p class="nav-category">CHAPTER 01</p>
+            <a href="#intro" class="nav-link active">第1章の概要</a>
+            <a href="#section1" class="nav-link">1. HTMLとは何か</a>
+            <a href="#section2" class="nav-link">2. タグと要素</a>
+            <a href="#section3" class="nav-link">3. HTMLの基本構造</a>
+            <a href="#section4" class="nav-link">4. 見出しと段落</a>
+            <a href="#section5" class="nav-link">5. リンクと画像</a>
+            <a href="#section6" class="nav-link">6. リストと表</a>
+            <a href="#section7" class="nav-link">7. 属性と入れ子</a>
+            <a href="#section8" class="nav-link">8. 自己紹介ページを作る</a>
+            <a href="#summary" class="nav-link">まとめ</a>
+            <a href="#quiz" class="nav-link">理解度チェック</a>
+
+            <div class="sidebar-progress">
+                <p>学習の進捗</p>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span id="progressText">0 / 8 完了</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="breadcrumb">
+            <a href="index.html">トップページ</a>
+            <span>›</span>
+            <a href="chapter0.html">第0章</a>
+            <span>›</span>
+            第1章
+        </div>
+
+        <!-- 導入 -->
+        <section class="chapter-intro" id="intro">
+            <span class="chapter-number">CHAPTER 01</span>
+            <h1>HTMLの基本を学ぼう</h1>
+            <p class="chapter-lead">
+                Webページの土台となるHTMLを学びましょう。
+                文章を表示する方法から、リンクや画像の配置まで、
+                実際にコードを書きながら身につけていきます。
+            </p>
+            <div class="chapter-meta">
+                <span>📘 対象：第0章を終えた人</span>
+                <span>⏱ 目安：約90〜120分</span>
+                <span>💻 VS Codeを使用</span>
+            </div>
+        </section>
+
+        <div class="learning-goal">
+            <h2>この章のゴール</h2>
+            <p>この章を終えると、次のことができるようになります。</p>
+            <ul>
+                <li>HTMLが何のために使われるか説明できる</li>
+                <li>タグ・要素・属性の違いを理解できる</li>
+                <li>HTML文書の基本構造を書ける</li>
+                <li>見出しや段落を表示できる</li>
+                <li>リンクや画像を配置できる</li>
+                <li>リストや表を作成できる</li>
+                <li>簡単な自己紹介ページを作成できる</li>
+            </ul>
+        </div>
+
+        <!-- 1 HTMLとは -->
+        <section class="lesson-section" id="section1">
+            <div class="section-heading">
+                <span class="section-number">1</span>
+                <h2>HTMLとは何か</h2>
+            </div>
+
+            <p>
+                HTMLとは、<strong>HyperText Markup Language</strong>の略です。
+                Webページの文章や画像などに意味を与え、
+                ページの構造を作るための言語です。
+            </p>
+
+            <p>
+                例えば、次のようなWebページを考えてみましょう。
+            </p>
+
+            <div class="browser-preview">
+                <div class="preview-bar">
+                    <span></span><span></span><span></span>
+                    <small>sample.html</small>
+                </div>
+                <div class="preview-content">
+                    <h1>私のWebページ</h1>
+                    <p>これはHTMLで作ったWebページです。</p>
+                    <p>HTMLを使うと、文章に見出しや段落などの意味を持たせられます。</p>
+                </div>
+            </div>
+
+            <p>
+                この画面は、HTMLファイルに書かれた情報をブラウザが読み取り、
+                画面に表示したものです。
+            </p>
+
+            <h3>HTMLだけでデザインするわけではない</h3>
+
+            <p>
+                HTMLはWebページの構造を担当します。
+                文字の色や背景色、配置などのデザインは主にCSSが担当します。
+                また、ボタンを押したときの動作などはJavaScriptで実装します。
+            </p>
+
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">🧱</div>
+                    <h4>HTML</h4>
+                    <p>見出し、文章、画像などの構造を作る。</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🎨</div>
+                    <h4>CSS</h4>
+                    <p>色、文字の大きさ、配置などを整える。</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">⚙️</div>
+                    <h4>JavaScript</h4>
+                    <p>クリックや入力に応じた動作を作る。</p>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <strong>HTMLはプログラミング言語なの？</strong>
+                <p>
+                    HTMLは一般にマークアップ言語と呼ばれます。
+                    プログラミング言語のように計算や条件分岐を直接記述するものではなく、
+                    文書の構造や意味を記述するための言語です。
+                </p>
+            </div>
+        </section>
+
+        <!-- 2 タグと要素 -->
+        <section class="lesson-section" id="section2">
+            <div class="section-heading">
+                <span class="section-number">2</span>
+                <h2>タグと要素を理解しよう</h2>
+            </div>
+
+            <p>
+                HTMLでは、<strong>タグ</strong>を使って文章の意味や構造を指定します。
+                タグは山括弧（<code>&lt; &gt;</code>）で囲んで記述します。
+            </p>
+
+            <h3>見出しを作るタグ</h3>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>HTML</span>
+                    <button class="copy-button" data-copy="tag-code">コピー</button>
+                </div>
+                <pre><code id="tag-code">&lt;h1&gt;私のWebページ&lt;/h1&gt;</code></pre>
+            </div>
+
+            <p>このコードは、ブラウザに次のように表示されます。</p>
+
+            <div class="result-card">
+                <span class="result-label">表示結果</span>
+                <h1>私のWebページ</h1>
+            </div>
+
+            <p>コードの中身を分解してみましょう。</p>
+
+            <div class="diagram-card">
+                <h4>HTMLのタグの構造</h4>
+                <div class="tag-explanation">
+                    <div class="tag-part">
+                        <strong>&lt;h1&gt;</strong>
+                        <span>開始タグ</span>
+                    </div>
+                    <div class="tag-part">
+                        <strong>私のWebページ</strong>
+                        <span>内容</span>
+                    </div>
+                    <div class="tag-part">
+                        <strong>&lt;/h1&gt;</strong>
+                        <span>終了タグ</span>
+                    </div>
+                </div>
+            </div>
+
+            <ul>
+                <li><strong>開始タグ：</strong>要素の始まりを示す。</li>
+                <li><strong>内容：</strong>表示する文字や、別のHTML要素など。</li>
+                <li><strong>終了タグ：</strong>要素の終わりを示す。通常はタグ名の前に <code>/</code> を付ける。</li>
+            </ul>
+
+            <h3>タグと要素の違い</h3>
+
+            <p>
+                開始タグ、内容、終了タグをまとめたものを<strong>要素</strong>といいます。
+            </p>
+
+            <div class="note-box">
+                <strong>覚えておこう</strong>
+                <p>
+                    <code>&lt;h1&gt;</code> はタグです。
+                    <code>&lt;h1&gt;私のWebページ&lt;/h1&gt;</code> は要素です。
+                </p>
+            </div>
+
+            <h3>実際に試してみよう</h3>
+            <p>
+                次のコードをVS Codeで入力し、ブラウザで表示してみてください。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>練習用HTML</span>
+                    <button class="copy-button" data-copy="tag-practice">コピー</button>
+                </div>
+                <pre><code id="tag-practice">&lt;h1&gt;こんにちは&lt;/h1&gt;
+&lt;p&gt;HTMLの勉強をしています。&lt;/p&gt;</code></pre>
+            </div>
+        </section>
+
+        <!-- 3 基本構造 -->
+        <section class="lesson-section" id="section3">
+            <div class="section-heading">
+                <span class="section-number">3</span>
+                <h2>HTMLの基本構造を理解しよう</h2>
+            </div>
+
+            <p>
+                HTMLファイルには、基本となる構造があります。
+                まずは次のコードを見てください。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>HTMLの基本構造</span>
+                    <button class="copy-button" data-copy="basic-html">コピー</button>
+                </div>
+                <pre><code id="basic-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;ページのタイトル&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;こんにちは&lt;/h1&gt;
+    &lt;p&gt;これは私のWebページです。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <h3>それぞれの役割</h3>
+
+            <div class="definition-list">
+                <div>
+                    <strong>&lt;!DOCTYPE html&gt;</strong>
+                    <p>この文書がHTML5で書かれていることをブラウザに伝えます。</p>
+                </div>
+                <div>
+                    <strong>&lt;html lang="ja"&gt;</strong>
+                    <p>HTML文書全体を囲みます。lang="ja"は主な言語が日本語であることを示します。</p>
+                </div>
+                <div>
+                    <strong>&lt;head&gt;</strong>
+                    <p>ページの設定やタイトルなど、画面に直接表示する本文以外の情報を記述します。</p>
+                </div>
+                <div>
+                    <strong>&lt;meta charset="UTF-8"&gt;</strong>
+                    <p>文字コードを指定します。日本語を正しく表示するためにも重要です。</p>
+                </div>
+                <div>
+                    <strong>&lt;title&gt;</strong>
+                    <p>ページのタイトルを指定します。ブラウザのタブなどに表示されます。</p>
+                </div>
+                <div>
+                    <strong>&lt;body&gt;</strong>
+                    <p>ブラウザに表示する本文を記述します。</p>
+                </div>
+            </div>
+
+            <h3>headとbodyの違い</h3>
+
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <div class="comparison-icon">⚙️</div>
+                    <h4>head</h4>
+                    <p>ページの設定やタイトルなど、ページに関する情報を書く。</p>
+                </div>
+                <div class="comparison-card selected">
+                    <div class="comparison-icon">📄</div>
+                    <h4>body</h4>
+                    <p>見出しや文章、画像など、画面に表示する内容を書く。</p>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <strong>基本構造は毎回使う</strong>
+                <p>
+                    新しいHTMLファイルを作るときは、この基本構造を最初に用意します。
+                    今後の章でも繰り返し登場するので、少しずつ覚えていきましょう。
+                </p>
+            </div>
+        </section>
+
+        <!-- 4 見出しと段落 -->
+        <section class="lesson-section" id="section4">
+            <div class="section-heading">
+                <span class="section-number">4</span>
+                <h2>見出しと段落を作ろう</h2>
+            </div>
+
+            <h3>見出し：h1〜h6</h3>
+
+            <p>
+                HTMLでは、見出しを作るために <code>&lt;h1&gt;</code> から
+                <code>&lt;h6&gt;</code> までのタグを使います。
+                数字が小さいほど大きな見出しとして扱われます。
+            </p>
+
+            <div class="result-card">
+                <span class="result-label">表示イメージ</span>
+                <h1>見出し1</h1>
+                <h2>見出し2</h2>
+                <h3>見出し3</h3>
+                <h4>見出し4</h4>
+                <h5>見出し5</h5>
+                <h6>見出し6</h6>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>見出しの例</span>
+                    <button class="copy-button" data-copy="heading-code">コピー</button>
+                </div>
+                <pre><code id="heading-code">&lt;h1&gt;旅行記&lt;/h1&gt;
+&lt;h2&gt;熊本旅行&lt;/h2&gt;
+&lt;h3&gt;熊本城&lt;/h3&gt;
+&lt;h3&gt;阿蘇山&lt;/h3&gt;
+&lt;h2&gt;福岡旅行&lt;/h2&gt;</code></pre>
+            </div>
+
+            <p>
+                見出しは文字を大きくするためだけのものではありません。
+                文書の内容を整理し、見出し同士の関係を表す役割があります。
+            </p>
+
+            <div class="warning-box">
+                <strong>見出しの順番を意識しよう</strong>
+                <p>
+                    見た目の大きさだけでタグを選ぶのではなく、
+                    内容の階層に合わせて使用します。
+                    見出しを装飾したい場合は、後の章で学ぶCSSを使います。
+                </p>
+            </div>
+
+            <h3>段落：p</h3>
+
+            <p>
+                文章のまとまりを表すときは <code>&lt;p&gt;</code> タグを使います。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>段落の例</span>
+                    <button class="copy-button" data-copy="paragraph-code">コピー</button>
+                </div>
+                <pre><code id="paragraph-code">&lt;p&gt;私は熊本県に住んでいます。&lt;/p&gt;
+&lt;p&gt;大学で情報工学を学んでいます。&lt;/p&gt;</code></pre>
+            </div>
+
+            <div class="result-card">
+                <span class="result-label">表示結果</span>
+                <p>私は熊本県に住んでいます。</p>
+                <p>大学で情報工学を学んでいます。</p>
+            </div>
+
+            <h3>改行：br</h3>
+
+            <p>
+                文章の途中で改行したい場合は <code>&lt;br&gt;</code> を使います。
+                このタグには通常、終了タグがありません。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>改行の例</span>
+                    <button class="copy-button" data-copy="br-code">コピー</button>
+                </div>
+                <pre><code id="br-code">&lt;p&gt;
+    こんにちは。&lt;br&gt;
+    HTMLを勉強しています。
+&lt;/p&gt;</code></pre>
+            </div>
+
+            <div class="result-card">
+                <span class="result-label">表示結果</span>
+                <p>こんにちは。<br>HTMLを勉強しています。</p>
+            </div>
+
+            <div class="note-box">
+                <strong>pとbrの使い分け</strong>
+                <p>
+                    文章のまとまりを分けるなら <code>p</code>、
+                    一つの文章内で改行するなら <code>br</code> を使います。
+                    余白を作るためにbrを何度も使うのは避けましょう。
+                </p>
+            </div>
+        </section>
+
+        <!-- 5 リンクと画像 -->
+        <section class="lesson-section" id="section5">
+            <div class="section-heading">
+                <span class="section-number">5</span>
+                <h2>リンクと画像を配置しよう</h2>
+            </div>
+
+            <h3>リンク：a</h3>
+
+            <p>
+                別のWebページへ移動できるリンクは、
+                <code>&lt;a&gt;</code> タグで作ります。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>リンクの例</span>
+                    <button class="copy-button" data-copy="link-code">コピー</button>
+                </div>
+                <pre><code id="link-code">&lt;a href="https://www.google.com/"&gt;
+    Googleを開く
+&lt;/a&gt;</code></pre>
+            </div>
+
+            <div class="result-card">
+                <span class="result-label">表示結果</span>
+                <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Googleを開く</a>
+            </div>
+
+            <p>
+                <code>href</code> はリンク先のURLを指定するための属性です。
+                属性については第7節で詳しく説明します。
+            </p>
+
+            <h3>別のページを新しいタブで開く</h3>
+
+            <p>
+                <code>target="_blank"</code> を指定すると、
+                リンク先を新しいタブで開けます。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>新しいタブで開く</span>
+                    <button class="copy-button" data-copy="target-code">コピー</button>
+                </div>
+                <pre><code id="target-code">&lt;a href="https://www.google.com/"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+    Googleを新しいタブで開く
+&lt;/a&gt;</code></pre>
+            </div>
+
+            <h3>画像：img</h3>
+
+            <p>
+                Webページに画像を表示するには <code>&lt;img&gt;</code> タグを使います。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>画像の例</span>
+                    <button class="copy-button" data-copy="image-code">コピー</button>
+                </div>
+                <pre><code id="image-code">&lt;img src="images/sample.png"
+     alt="サンプル画像"&gt;</code></pre>
+            </div>
+
+            <p>ここでは二つの属性を使っています。</p>
+            <ul>
+                <li><strong>src：</strong>表示する画像ファイルの場所。</li>
+                <li><strong>alt：</strong>画像の内容を説明する代替テキスト。</li>
+            </ul>
+
+            <div class="note-box">
+                <strong>画像ファイルを用意する必要がある</strong>
+                <p>
+                    上の例をそのまま表示するには、
+                    <code>images</code> フォルダの中に
+                    <code>sample.png</code> という画像ファイルが必要です。
+                    ファイル名や保存場所が違うと画像は表示されません。
+                </p>
+            </div>
+
+            <h3>画像の保存場所</h3>
+
+            <div class="diagram-card">
+                <h4>フォルダ構成</h4>
+                <div class="folder-tree">
+                    <div class="tree-root">📁 my-website</div>
+                    <div class="tree-children">
+                        <div>📄 index.html</div>
+                        <div>📁 images</div>
+                        <div class="tree-children">
+                            <div>🖼️ sample.png</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p>
+                この構成の場合、HTMLから画像を指定するときは
+                <code>images/sample.png</code> と書きます。
+            </p>
+        </section>
+
+        <!-- 6 リストと表 -->
+        <section class="lesson-section" id="section6">
+            <div class="section-heading">
+                <span class="section-number">6</span>
+                <h2>リストと表を作ろう</h2>
+            </div>
+
+            <h3>箇条書き：ulとli</h3>
+
+            <p>
+                順番を気にせず項目を並べたいときは、
+                <code>&lt;ul&gt;</code> と <code>&lt;li&gt;</code> を使います。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>箇条書きの例</span>
+                    <button class="copy-button" data-copy="ul-code">コピー</button>
+                </div>
+                <pre><code id="ul-code">&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            </div>
+
+            <div class="result-card">
+                <span class="result-label">表示結果</span>
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+            </div>
+
+            <h3>番号付きリスト：olとli</h3>
+
+            <p>
+                順番が重要な項目を並べる場合は、
+                <code>&lt;ol&gt;</code> を使います。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>番号付きリストの例</span>
+                    <button class="copy-button" data-copy="ol-code">コピー</button>
+                </div>
+                <pre><code id="ol-code">&lt;ol&gt;
+    &lt;li&gt;パソコンを起動する&lt;/li&gt;
+    &lt;li&gt;VS Codeを開く&lt;/li&gt;
+    &lt;li&gt;HTMLファイルを編集する&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            </div>
+
+            <div class="result-card">
+                <span class="result-label">表示結果</span>
+                <ol>
+                    <li>パソコンを起動する</li>
+                    <li>VS Codeを開く</li>
+                    <li>HTMLファイルを編集する</li>
+                </ol>
+            </div>
+
+            <h3>表：table</h3>
+
+            <p>
+                情報を縦横に整理して表示するときは、表を使います。
+                HTMLでは <code>&lt;table&gt;</code> を中心に、
+                行やセルを組み合わせて作成します。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>表の例</span>
+                    <button class="copy-button" data-copy="table-code">コピー</button>
+                </div>
+                <pre><code id="table-code">&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;科目&lt;/th&gt;
+        &lt;th&gt;点数&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;数学&lt;/td&gt;
+        &lt;td&gt;85点&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;英語&lt;/td&gt;
+        &lt;td&gt;90点&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+            </div>
+
+            <p>各タグの役割は次のとおりです。</p>
+            <ul>
+                <li><strong>table：</strong>表全体。</li>
+                <li><strong>tr：</strong>表の一行。</li>
+                <li><strong>th：</strong>見出しとなるセル。</li>
+                <li><strong>td：</strong>通常のデータを入れるセル。</li>
+            </ul>
+
+            <div class="result-card">
+                <span class="result-label">表示結果</span>
+                <table>
+                    <thead>
+                        <tr><th>科目</th><th>点数</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>数学</td><td>85点</td></tr>
+                        <tr><td>英語</td><td>90点</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 7 属性と入れ子 -->
+        <section class="lesson-section" id="section7">
+            <div class="section-heading">
+                <span class="section-number">7</span>
+                <h2>属性と入れ子を理解しよう</h2>
+            </div>
+
+            <h3>属性とは？</h3>
+
+            <p>
+                HTMLタグには、追加の情報を指定できるものがあります。
+                この情報を<strong>属性</strong>といいます。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>属性の例</span>
+                    <button class="copy-button" data-copy="attribute-code">コピー</button>
+                </div>
+                <pre><code id="attribute-code">&lt;a href="https://www.google.com/"&gt;
+    Google
+&lt;/a&gt;</code></pre>
+            </div>
+
+            <p>
+                この例では、<code>href</code> が属性名で、
+                <code>"https://www.google.com/"</code> が属性値です。
+                属性によって、リンク先のURLを指定しています。
+            </p>
+
+            <h3>よく使う属性</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>属性</th><th>用途</th><th>使用例</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>href</td><td>リンク先</td><td><code>href="page.html"</code></td></tr>
+                        <tr><td>src</td><td>画像などの参照先</td><td><code>src="photo.png"</code></td></tr>
+                        <tr><td>alt</td><td>画像の代替テキスト</td><td><code>alt="風景写真"</code></td></tr>
+                        <tr><td>id</td><td>要素を識別する名前</td><td><code>id="top"</code></td></tr>
+                        <tr><td>class</td><td>要素をグループ化する名前</td><td><code>class="title"</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>入れ子とは？</h3>
+
+            <p>
+                HTMLでは、ある要素の中に別の要素を入れることができます。
+                このような構造を<strong>入れ子</strong>といいます。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>入れ子の例</span>
+                    <button class="copy-button" data-copy="nest-code">コピー</button>
+                </div>
+                <pre><code id="nest-code">&lt;div&gt;
+    &lt;h2&gt;好きな食べ物&lt;/h2&gt;
+    &lt;p&gt;私は&lt;strong&gt;ラーメン&lt;/strong&gt;が好きです。&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <p>このコードでは、divの中にh2とpがあり、さらにpの中にstrongがあります。</p>
+
+            <div class="result-card">
+                <span class="result-label">表示結果</span>
+                <h2>好きな食べ物</h2>
+                <p>私は<strong>ラーメン</strong>が好きです。</p>
+            </div>
+
+            <h3>入れ子にするときの注意点</h3>
+
+            <p>
+                HTMLの要素は、基本的に開いた順番と逆の順番で閉じます。
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>正しい例</span>
+                </div>
+                <pre><code>&lt;div&gt;
+    &lt;p&gt;文章&lt;strong&gt;強調部分&lt;/strong&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>終了タグの順番に注意</strong>
+                <p>
+                    タグを正しく閉じないと、意図しない表示になることがあります。
+                    開始タグと終了タグの対応関係を確認しましょう。
+                </p>
+            </div>
+
+            <h3>divとは？</h3>
+
+            <p>
+                <code>&lt;div&gt;</code> は、複数の要素をまとめるために使う要素です。
+                単体では特別な意味を持たず、主にCSSでデザインを適用するときなどに使います。
+            </p>
+
+            <p>
+                CSSを学ぶと、divやclassがどのように役立つのかが分かるようになります。
+            </p>
+        </section>
+
+        <!-- 8 自己紹介ページ -->
+        <section class="lesson-section" id="section8">
+            <div class="section-heading">
+                <span class="section-number">8</span>
+                <h2>実践：自己紹介ページを作ろう</h2>
+            </div>
+
+            <p>
+                ここまで学んだ内容を使って、簡単な自己紹介ページを作ります。
+                VS Codeで <code>index.html</code> を開き、
+                次のコードに置き換えてみましょう。
+            </p>
+
+            <div class="practice-banner">
+                <span>FINAL PRACTICE</span>
+                <strong>自分の情報を使ったページを作成しよう</strong>
+                <p>
+                    名前、好きなもの、趣味などを自分の情報に書き換えてください。
+                    内容を変更することで、自分だけのWebページになります。
+                </p>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span>index.html</span>
+                    <button class="copy-button" data-copy="final-html">コピー</button>
+                </div>
+                <pre><code id="final-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;私の自己紹介&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;私の自己紹介&lt;/h1&gt;
+
+    &lt;h2&gt;プロフィール&lt;/h2&gt;
+    &lt;p&gt;こんにちは。私は〇〇です。&lt;/p&gt;
+    &lt;p&gt;現在、Web制作を勉強しています。&lt;/p&gt;
+
+    &lt;h2&gt;趣味&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;li&gt;ゲーム&lt;/li&gt;
+        &lt;li&gt;読書&lt;/li&gt;
+        &lt;li&gt;旅行&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h2&gt;好きなもの&lt;/h2&gt;
+    &lt;table&gt;
+        &lt;tr&gt;
+            &lt;th&gt;項目&lt;/th&gt;
+            &lt;th&gt;内容&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;食べ物&lt;/td&gt;
+            &lt;td&gt;ラーメン&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;季節&lt;/td&gt;
+            &lt;td&gt;春&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+
+    &lt;h2&gt;おすすめのWebサイト&lt;/h2&gt;
+    &lt;p&gt;
+        &lt;a href="https://www.google.com/"&gt;
+            Google
+        &lt;/a&gt;
+    &lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <h3>作成手順</h3>
+
+            <ol class="step-list">
+                <li><strong>index.htmlをVS Codeで開く</strong><p>第0章で作ったファイルを使います。</p></li>
+                <li><strong>コードを入力する</strong><p>上のコードをコピーして貼り付けます。</p></li>
+                <li><strong>自分の情報に書き換える</strong><p>「〇〇」や趣味、好きな食べ物などを変更します。</p></li>
+                <li><strong>ファイルを保存する</strong><p>Ctrl + S（MacはCommand + S）で保存します。</p></li>
+                <li><strong>ブラウザで表示する</strong><p>index.htmlをブラウザで開き、表示を確認します。</p></li>
+            </ol>
+
+            <h3>追加課題</h3>
+
+            <p>余裕があれば、次のことにも挑戦してみましょう。</p>
+
+            <ul>
+                <li>自己紹介の項目を増やす</li>
+                <li>好きなWebサイトへのリンクを追加する</li>
+                <li>画像を一枚表示する</li>
+                <li>好きな本やゲームを表にまとめる</li>
+                <li>見出しの階層を整理する</li>
+            </ul>
+
+            <div class="note-box">
+                <strong>完成したら自分で確認してみよう</strong>
+                <p>
+                    文字が表示されるだけでも立派なWebページです。
+                    まずはHTMLの構造を正しく作れることを目指しましょう。
+                    色や配置を整える方法は次のCSSの章で学びます。
+                </p>
+            </div>
+        </section>
+
+        <!-- まとめ -->
+        <section class="lesson-section" id="summary">
+            <div class="section-heading">
+                <span class="section-number">✓</span>
+                <h2>第1章のまとめ</h2>
+            </div>
+
+            <div class="summary-list">
+                <div><strong>HTML</strong><span>Webページの構造や意味を記述するマークアップ言語。</span></div>
+                <div><strong>タグ</strong><span>要素の開始や終了などを示す記号。</span></div>
+                <div><strong>要素</strong><span>開始タグ・内容・終了タグなどから構成されるもの。</span></div>
+                <div><strong>属性</strong><span>タグに追加の情報を指定するもの。</span></div>
+                <div><strong>h1〜h6</strong><span>見出しを表す要素。</span></div>
+                <div><strong>p</strong><span>段落を表す要素。</span></div>
+                <div><strong>a</strong><span>リンクを作る要素。</span></div>
+                <div><strong>img</strong><span>画像を表示する要素。</span></div>
+                <div><strong>ul・ol・li</strong><span>リストを作る要素。</span></div>
+                <div><strong>table・tr・th・td</strong><span>表を作る要素。</span></div>
+            </div>
+
+            <h3>学習完了チェック</h3>
+            <p>できた項目にチェックを入れてください。</p>
+
+            <label class="check-item">
+                <input type="checkbox" class="progress-check">
+                <span>HTMLの役割を説明できる</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" class="progress-check">
+                <span>タグと要素の違いが分かる</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" class="progress-check">
+                <span>HTMLの基本構造を書ける</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" class="progress-check">
+                <span>見出しと段落を作れる</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" class="progress-check">
+                <span>リンクと画像を配置できる</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" class="progress-check">
+                <span>リストと表を作れる</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" class="progress-check">
+                <span>属性と入れ子を理解した</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" class="progress-check">
+                <span>自己紹介ページを作成できた</span>
+            </label>
+        </section>
+
+        <!-- 理解度チェック -->
+        <section class="lesson-section" id="quiz">
+            <div class="section-heading">
+                <span class="section-number">?</span>
+                <h2>理解度チェック</h2>
+            </div>
+
+            <p>学んだ内容を確認しましょう。回答後に採点できます。</p>
+
+            <div class="quiz-question" data-answer="b">
+                <span class="question-number">QUESTION 01</span>
+                <h3>HTMLの主な役割はどれでしょう？</h3>
+                <label><input type="radio" name="q1" value="a"> Webページの色や配置を整える</label>
+                <label><input type="radio" name="q1" value="b"> Webページの構造を作る</label>
+                <label><input type="radio" name="q1" value="c"> パソコンの電源を管理する</label>
+            </div>
+
+            <div class="quiz-question" data-answer="a">
+                <span class="question-number">QUESTION 02</span>
+                <h3>次のうち、見出しを作るタグはどれでしょう？</h3>
+                <label><input type="radio" name="q2" value="a"> &lt;h1&gt;</label>
+                <label><input type="radio" name="q2" value="b"> &lt;img&gt;</label>
+                <label><input type="radio" name="q2" value="c"> &lt;table&gt;</label>
+            </div>
+
+            <div class="quiz-question" data-answer="c">
+                <span class="question-number">QUESTION 03</span>
+                <h3>リンク先のURLを指定する属性はどれでしょう？</h3>
+                <label><input type="radio" name="q3" value="a"> alt</label>
+                <label><input type="radio" name="q3" value="b"> src</label>
+                <label><input type="radio" name="q3" value="c"> href</label>
+            </div>
+
+            <div class="quiz-question" data-answer="b">
+                <span class="question-number">QUESTION 04</span>
+                <h3>画像を表示するためのタグはどれでしょう？</h3>
+                <label><input type="radio" name="q4" value="a"> &lt;p&gt;</label>
+                <label><input type="radio" name="q4" value="b"> &lt;img&gt;</label>
+                <label><input type="radio" name="q4" value="c"> &lt;ol&gt;</label>
+            </div>
+
+            <div class="quiz-question" data-answer="a">
+                <span class="question-number">QUESTION 05</span>
+                <h3>順番付きのリストを作る要素はどれでしょう？</h3>
+                <label><input type="radio" name="q5" value="a"> ol</label>
+                <label><input type="radio" name="q5" value="b"> ul</label>
+                <label><input type="radio" name="q5" value="c"> div</label>
+            </div>
+
+            <div class="quiz-question" data-answer="c">
+                <span class="question-number">QUESTION 06</span>
+                <h3>表の一行を表す要素はどれでしょう？</h3>
+                <label><input type="radio" name="q6" value="a"> td</label>
+                <label><input type="radio" name="q6" value="b"> th</label>
+                <label><input type="radio" name="q6" value="c"> tr</label>
+            </div>
+
+            <div class="quiz-question" data-answer="b">
+                <span class="question-number">QUESTION 07</span>
+                <h3>HTMLの中で、画面に表示する本文を書く場所はどこでしょう？</h3>
+                <label><input type="radio" name="q7" value="a"> head</label>
+                <label><input type="radio" name="q7" value="b"> body</label>
+                <label><input type="radio" name="q7" value="c"> title</label>
+            </div>
+
+            <div class="quiz-question" data-answer="a">
+                <span class="question-number">QUESTION 08</span>
+                <h3>画像の内容を説明する代替テキストを指定する属性はどれでしょう？</h3>
+                <label><input type="radio" name="q8" value="a"> alt</label>
+                <label><input type="radio" name="q8" value="b"> href</label>
+                <label><input type="radio" name="q8" value="c"> class</label>
+            </div>
+
+            <button class="primary-button" id="gradeButton" type="button">採点する</button>
+            <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+        </section>
+
+        <div class="next-chapter">
+            <span>NEXT CHAPTER</span>
+            <h3>第2章：CSSでデザインしよう</h3>
+            <p>
+                HTMLでWebページの構造を作れるようになりました。
+                次はCSSを使って、文字の色や大きさ、背景、配置などを整えていきます。
+            </p>
+            <span class="next-label">第2章は準備中</span>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
