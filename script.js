@@ -1,255 +1,148 @@
-/* ========================================
-   1. スマートフォン用メニュー
-======================================== */
+/* はじめてのWeb制作 共通スクリプト */
+(() => {
+  "use strict";
 
-const menuToggle = document.getElementById("menuToggle");
-const sidebar = document.getElementById("sidebar");
+  // スマートフォン用目次
+  const menuToggle = document.getElementById("menuToggle");
+  const sidebar = document.getElementById("sidebar");
 
-menuToggle.addEventListener("click", () => {
-    const isOpen = sidebar.classList.toggle("open");
+  if (menuToggle && sidebar) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = sidebar.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "目次を閉じる" : "目次を開く");
+    });
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "目次を閉じる" : "目次を開く"
-    );
-});
-
-// 目次を選択したらメニューを閉じる
-document.querySelectorAll(".nav-link").forEach(link => {
-    link.addEventListener("click", () => {
+    sidebar.querySelectorAll(".nav-link").forEach(link => {
+      link.addEventListener("click", () => {
         sidebar.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
+      });
     });
-});
+  }
 
+  // 学習進捗
+  const progressChecks = [...document.querySelectorAll(".progress-check")];
+  const progressFill = document.getElementById("progressFill");
+  const progressText = document.getElementById("progressText");
 
-/* ========================================
-   2. 学習進捗の管理
-======================================== */
-
-const progressChecks = document.querySelectorAll(".progress-check");
-const progressFill = document.getElementById("progressFill");
-const progressText = document.getElementById("progressText");
-
-function updateProgress() {
-
+  function updateProgress() {
+    const completed = progressChecks.filter(check => check.checked).length;
     const total = progressChecks.length;
+    if (progressFill) {
+      progressFill.style.width = (total ? completed / total * 100 : 0) + "%";
+    }
+    if (progressText) {
+      progressText.textContent = completed + " / " + total + " 完了";
+    }
+  }
 
-    const completed = document.querySelectorAll(
-        ".progress-check:checked"
-    ).length;
+  progressChecks.forEach(check => check.addEventListener("change", updateProgress));
+  updateProgress();
 
-    const percentage = total === 0
-        ? 0
-        : (completed / total) * 100;
-
-    progressFill.style.width = percentage + "%";
-
-    progressText.textContent =
-        `${completed} / ${total} 完了`;
-
-}
-
-// チェックが変更されたら進捗を更新
-progressChecks.forEach(check => {
-    check.addEventListener("change", updateProgress);
-});
-
-updateProgress();
-
-
-/* ========================================
-   3. コードのコピー機能
-======================================== */
-
-document.querySelectorAll(".copy-button").forEach(button => {
-
+  // コードのコピー（Clipboard APIが使えない環境にも対応）
+  document.querySelectorAll(".copy-button").forEach(button => {
     button.addEventListener("click", async () => {
+      const target = document.getElementById(button.dataset.copy);
+      if (!target) return;
 
-        const targetId = button.dataset.copy;
-        const target = document.getElementById(targetId);
-
-        if (!target) {
-            return;
+      const text = target.textContent;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const temporary = document.createElement("textarea");
+          temporary.value = text;
+          temporary.style.position = "fixed";
+          temporary.style.opacity = "0";
+          document.body.appendChild(temporary);
+          temporary.select();
+          const copied = document.execCommand("copy");
+          temporary.remove();
+          if (!copied) throw new Error("コピーに失敗しました");
         }
 
-        const text = target.textContent;
-
-        try {
-
-            await navigator.clipboard.writeText(text);
-
-            button.textContent = "コピーしました！";
-
-            setTimeout(() => {
-                button.textContent = "コピー";
-            }, 2000);
-
-        } catch (error) {
-
-            button.textContent = "コピーできません";
-
-            console.error("コピーに失敗しました", error);
-
-        }
-
+        const original = button.textContent;
+        button.textContent = "コピーしました";
+        button.disabled = true;
+        window.setTimeout(() => {
+          button.textContent = original;
+          button.disabled = false;
+        }, 1800);
+      } catch (error) {
+        button.textContent = "コピーできません";
+        window.setTimeout(() => { button.textContent = "コピー"; }, 1800);
+        console.error("コードのコピーに失敗しました", error);
+      }
     });
+  });
 
-});
+  // 理解度チェック
+  const gradeButton = document.getElementById("gradeButton");
+  const quizResult = document.getElementById("quizResult");
 
+  if (gradeButton && quizResult) {
+    gradeButton.addEventListener("click", () => {
+      const questions = [...document.querySelectorAll(".quiz-question")];
+      let score = 0;
+      let unanswered = 0;
 
-/* ========================================
-   4. 理解度チェック
-======================================== */
-
-const gradeButton = document.getElementById("gradeButton");
-const quizResult = document.getElementById("quizResult");
-
-gradeButton.addEventListener("click", () => {
-
-    const questions = document.querySelectorAll(".quiz-question");
-
-    let score = 0;
-    let unanswered = 0;
-
-    questions.forEach((question, index) => {
-
-        const correctAnswer = question.dataset.answer;
-
-        const selected = question.querySelector(
-            'input[type="radio"]:checked'
-        );
-
+      questions.forEach(question => {
+        const selected = question.querySelector('input[type="radio"]:checked');
         question.classList.remove("correct", "incorrect");
 
         if (!selected) {
-
-            unanswered++;
-
-            question.classList.add("incorrect");
-
-            return;
+          unanswered++;
+          question.classList.add("incorrect");
+          return;
         }
 
-        if (selected.value === correctAnswer) {
-
-            score++;
-
-            question.classList.add("correct");
-
+        if (selected.value === question.dataset.answer) {
+          score++;
+          question.classList.add("correct");
         } else {
-
-            question.classList.add("incorrect");
-
+          question.classList.add("incorrect");
         }
+      });
 
-    });
-
-    if (unanswered > 0) {
-
-        quizResult.className = "quiz-result show";
-
-        quizResult.innerHTML = `
-            <strong>まだ回答していない問題があります。</strong>
-            <p>${unanswered}問が未回答です。すべて回答してから採点してください。</p>
-        `;
-
+      quizResult.className = "quiz-result show";
+      if (unanswered) {
+        quizResult.innerHTML = "<strong>未回答の問題があります。</strong><p>" +
+          unanswered + "問に回答してから、もう一度採点してください。</p>";
         return;
-    }
+      }
 
-    const total = questions.length;
-    const percentage = Math.round((score / total) * 100);
+      const total = questions.length;
+      const percentage = total ? Math.round(score / total * 100) : 0;
+      let message;
+      if (score === total) message = "全問正解です！素晴らしい！";
+      else if (percentage >= 80) message = "よくできました！間違えた問題を復習しましょう。";
+      else if (percentage >= 60) message = "合格ラインです。間違えた問題を復習しましょう。";
+      else message = "もう一度教材を読み直してみましょう。";
 
-    let message = "";
-
-    if (score === total) {
-
-        message = "全問正解です！素晴らしい！";
-
-    } else if (score >= total * 0.8) {
-
-        message = "よくできました！あと少しで満点です。";
-
-    } else if (score >= total * 0.6) {
-
-        message = "合格ラインです。間違えた問題を復習しましょう。";
-
-    } else {
-
-        message = "もう一度教材を読み直してみましょう。";
-
-    }
-
-    quizResult.className = "quiz-result show";
-
-    quizResult.innerHTML = `
-        <h3>採点結果</h3>
-        <p class="quiz-score">${score} / ${total} 問正解</p>
-        <p>正答率：${percentage}%</p>
-        <strong>${message}</strong>
-    `;
-
-    quizResult.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
+      quizResult.innerHTML = "<h3>採点結果</h3><p class=\"quiz-score\">" +
+        score + " / " + total + " 問正解</p><p>正答率：" +
+        percentage + "%</p><strong>" + message + "</strong>";
+      quizResult.scrollIntoView({ behavior: "smooth", block: "center" });
     });
+  }
 
-});
+  // 現在表示中の目次項目を強調
+  const sections = document.querySelectorAll(".main-content section[id]");
+  const navLinks = document.querySelectorAll(".nav-link");
 
-
-/* ========================================
-   5. 現在の目次を強調表示
-======================================== */
-
-const sections = document.querySelectorAll(
-    ".main-content section[id]"
-);
-
-const navLinks = document.querySelectorAll(".nav-link");
-
-const observer = new IntersectionObserver(entries => {
-
-    entries.forEach(entry => {
-
-        if (!entry.isIntersecting) {
-            return;
-        }
-
-        const currentId = entry.target.id;
-
+  if ("IntersectionObserver" in window && sections.length && navLinks.length) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
         navLinks.forEach(link => {
-
-            const href = link.getAttribute("href");
-
-            link.classList.toggle(
-                "active",
-                href === "#" + currentId
-            );
-
+          link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
         });
+      });
+    }, { rootMargin: "-15% 0px -75% 0px" });
 
-    });
+    sections.forEach(section => observer.observe(section));
+  }
 
-}, {
-    rootMargin: "-15% 0px -75% 0px"
-});
-
-sections.forEach(section => {
-    observer.observe(section);
-});
-
-
-/* ========================================
-   6. 外部リンクの確認
-======================================== */
-
-// 外部リンクは新しいタブで開く設定にしています。
-// HTML側のtarget="_blank"とrel="noopener noreferrer"を使用します。
-
-
-/* ========================================
-   初期化完了
-======================================== */
-
-console.log("Web制作入門 第0章を読み込みました。");
+  console.log("はじめてのWeb制作：共通スクリプトを読み込みました。");
+})();
