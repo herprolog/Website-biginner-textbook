@@ -1,225 +1,25 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="オリジナルWebサイトを完成・公開しよう。初心者向けに基礎から実践まで学びます。">
-<title>第4章 オリジナルWebサイトを完成・公開しよう | はじめてのWeb制作</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="site-header"><div class="header-inner">
-<a href="index.html" class="site-logo"><span class="logo-icon">&lt;/&gt;</span><span>はじめてのWeb制作</span></a>
-<span class="header-label">BEGINNER'S WEB DEVELOPMENT</span>
-<button class="menu-toggle" id="menuToggle" aria-label="目次を開く" aria-expanded="false"><span></span><span></span><span></span></button>
-</div></header>
-<div class="page-layout">
-<aside class="sidebar" id="sidebar"><div class="sidebar-inner">
-<p class="sidebar-heading">学習メニュー</p><a href="index.html" class="nav-link">トップページへ戻る</a>
-<p class="nav-category">CHAPTER 04</p>
-<a href="#intro" class="nav-link active">第4章の概要</a>
-<a href="#section1" class="nav-link">1. 完成させるWebサイトを決める</a>
-            <a href="#section2" class="nav-link">2. 制作フォルダとHTMLを準備する</a>
-            <a href="#section3" class="nav-link">3. CSSでデザインを整える</a>
-            <a href="#section4" class="nav-link">4. JavaScriptで機能を追加する</a>
-            <a href="#section5" class="nav-link">5. 画像・リンク・アクセシビリティ</a>
-            <a href="#section6" class="nav-link">6. テスト・修正・公開前チェック</a>
-            <a href="#section7" class="nav-link">7. GitHub PagesでWebサイトを公開する</a>
-<a href="#summary" class="nav-link">まとめ</a><a href="#quiz" class="nav-link">理解度チェック</a>
-<div class="sidebar-progress"><p>学習の進捗</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span id="progressText">0 / 7 完了</span></div>
-</div></aside>
-<main class="main-content">
-<div class="breadcrumb"><a href="index.html">トップページ</a><span>›</span>第4章</div>
-<section class="chapter-intro" id="intro"><span class="chapter-number">CHAPTER 04</span><h1>オリジナルWebサイトを完成・公開しよう</h1><p class="chapter-lead">これまで学んだHTML・CSS・JavaScriptを組み合わせ、テーマ決めから制作、動作確認、GitHub Pagesでの公開まで一通り実践します。</p>
-<div class="chapter-meta"><span>📘 対象：初心者</span><span>⏱ 目安：約120分</span><span>💻 パソコンを使用</span></div></section>
-<div class="learning-goal"><h2>この章のゴール</h2><p>章を終えるころには、次のことができるようになります。</p><ul><li>サイトの目的と構成を考えられる</li><li>HTML・CSS・JavaScriptを整理して作成できる</li><li>画像やリンクを適切に配置できる</li><li>アクセシビリティと著作権に配慮できる</li><li>公開前のテストと修正ができる</li><li>GitHub Pagesで静的サイトを公開できる</li></ul></div>
-<section class="lesson-section" id="section1">
-<div class="section-heading"><span class="section-number">1</span><h2>完成させるWebサイトを決める</h2></div>
-<p>最終課題では、HTML・CSS・JavaScriptを組み合わせたオリジナルの1ページWebサイトを制作します。テーマは自由です。例として、自己紹介、好きな趣味の紹介、おすすめのお店、サークル紹介などが考えられます。</p><h3>最初に決めること</h3><ul><li>誰に見てもらうサイトか</li><li>サイトを見た人に何を知ってほしいか</li><li>必要な情報は何か</li><li>どんな雰囲気・色にしたいか</li></ul><p>いきなりコードを書き始めず、紙やメモにページの構成を書き出しましょう。内容を絞ると完成しやすくなります。</p><div class="practice-banner"><span>PLANNING</span><strong>ページ構成の例</strong><p>ヘッダー（サイト名・メニュー）→ メインビジュアル（タイトル）→ 紹介文 → コンテンツカード → お問い合わせ・関連リンク → フッター</p></div>
-<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
-</section>
-<section class="lesson-section" id="section2">
-<div class="section-heading"><span class="section-number">2</span><h2>制作フォルダとHTMLを準備する</h2></div>
-<p>作業用フォルダを作り、ファイルを役割ごとに整理します。</p><div class="code-card"><div class="code-header"><span>フォルダ構成</span><button class="copy-button" data-copy="project-tree" type="button">コピー</button></div><pre><code id="project-tree">my-website/
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-└── images/
-    └── (画像ファイル)</code></pre></div><p>ファイル名やフォルダ名は半角英数字とハイフンなどを使い、スペースや日本語を避けるとトラブルを減らせます。HTMLからCSS・JavaScriptを読み込むパスは次のようになります。</p><div class="code-card"><div class="code-header"><span>HTML</span><button class="copy-button" data-copy="project-paths" type="button">コピー</button></div><pre><code id="project-paths">&lt;link rel="stylesheet" href="css/style.css"&gt;
-&lt;script src="js/script.js" defer&gt;&lt;/script&gt;</code></pre></div><p>まずはHTMLにheader、main、section、footerなどの意味に合った要素を配置します。</p><div class="code-card"><div class="code-header"><span>HTML</span><button class="copy-button" data-copy="project-html" type="button">コピー</button></div><pre><code id="project-html">&lt;!DOCTYPE html&gt;
-&lt;html lang="ja"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-  &lt;title&gt;私のWebサイト&lt;/title&gt;
-  &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;script src="js/script.js" defer&gt;&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header&gt;
-    &lt;a href="#top"&gt;My Website&lt;/a&gt;
-    &lt;nav aria-label="メインメニュー"&gt;
-      &lt;a href="#about"&gt;紹介&lt;/a&gt;
-      &lt;a href="#contents"&gt;コンテンツ&lt;/a&gt;
-    &lt;/nav&gt;
-  &lt;/header&gt;
-  &lt;main id="top"&gt;
-    &lt;section id="about"&gt;
-      &lt;h1&gt;私のWebサイトへようこそ&lt;/h1&gt;
-      &lt;p&gt;ここに紹介文を書きます。&lt;/p&gt;
-    &lt;/section&gt;
-    &lt;section id="contents"&gt;
-      &lt;h2&gt;おすすめ&lt;/h2&gt;
-      &lt;p&gt;ここに内容を追加します。&lt;/p&gt;
-    &lt;/section&gt;
-  &lt;/main&gt;
-  &lt;footer&gt;&lt;small&gt;&amp;copy; 2026 My Website&lt;/small&gt;&lt;/footer&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre></div><p>見出しは順序を意識し、ページの主題にh1、各大きな節にh2を使うなど、内容の階層に合わせて配置しましょう。</p>
-<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
-</section>
-<section class="lesson-section" id="section3">
-<div class="section-heading"><span class="section-number">3</span><h2>CSSでデザインを整える</h2></div>
-<p>ページ全体の文字、背景、横幅を整えた後、各セクションやカードに装飾を加えます。最初に共通ルールを作ると管理しやすくなります。</p><div class="code-card"><div class="code-header"><span>CSS</span><button class="copy-button" data-copy="project-css" type="button">コピー</button></div><pre><code id="project-css">* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  color: #243044;
-  background: #f5f7fb;
-  font-family: system-ui, sans-serif;
-  line-height: 1.8;
-}
-
-header, footer {
-  padding: 20px max(20px, calc((100% - 1000px) / 2));
-  background: #172f59;
-  color: white;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-header a, footer a {
-  color: inherit;
-}
-
-main {
-  width: min(100% - 32px, 1000px);
-  margin: 40px auto;
-}
-
-section {
-  margin: 24px 0;
-  padding: 32px;
-  background: white;
-  border-radius: 14px;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-@media (max-width: 600px) {
-  section {
-    padding: 20px;
-  }
-}</code></pre></div><p>まずは読みやすさを優先し、色や装飾を増やしすぎないようにします。リンクやボタンは操作できることが分かる見た目にし、文字と背景のコントラストを確保してください。</p>
-<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
-</section>
-<section class="lesson-section" id="section4">
-<div class="section-heading"><span class="section-number">4</span><h2>JavaScriptで機能を追加する</h2></div>
-<p>JavaScriptは、サイトに必要な機能を一つだけ追加するところから始めましょう。例えば「もっと読む」ボタンで説明を表示する機能です。</p><div class="code-card"><div class="code-header"><span>HTML</span><button class="copy-button" data-copy="project-feature-html" type="button">コピー</button></div><pre><code id="project-feature-html">&lt;button id="moreButton" type="button" aria-expanded="false"&gt;
-  詳細を表示
-&lt;/button&gt;
-&lt;p id="moreText" hidden&gt;
-  ここに詳しい説明を書きます。
-&lt;/p&gt;</code></pre></div><div class="code-card"><div class="code-header"><span>JavaScript</span><button class="copy-button" data-copy="project-feature-js" type="button">コピー</button></div><pre><code id="project-feature-js">const button = document.querySelector("#moreButton");
-const detail = document.querySelector("#moreText");
-
-button.addEventListener("click", () =&gt; {
-  const willOpen = detail.hidden;
-  detail.hidden = !willOpen;
-  button.textContent = willOpen ? "閉じる" : "詳細を表示";
-  button.setAttribute("aria-expanded", String(willOpen));
-});</code></pre></div><p><code>hidden</code>属性で表示・非表示を切り替えています。<code>aria-expanded</code>も更新することで、支援技術にも開閉状態を伝えられます。必要のない機能を無理に追加する必要はありません。</p>
-<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
-</section>
-<section class="lesson-section" id="section5">
-<div class="section-heading"><span class="section-number">5</span><h2>画像・リンク・アクセシビリティ</h2></div>
-<p>画像を使う場合は、プロジェクト内のimagesフォルダに保存し、相対パスで指定します。画像の内容を伝える必要がある場合は適切なalt属性を付けます。</p><div class="code-card"><div class="code-header"><span>HTML</span><button class="copy-button" data-copy="project-image" type="button">コピー</button></div><pre><code id="project-image">&lt;img src="images/photo.jpg" alt="公園のベンチと並木道"&gt;</code></pre></div><p>装飾だけの画像なら空のalt（<code>alt=""</code>）にします。リンクには移動先が分かる文章を使い、「こちら」だけのリンクを多用しないようにしましょう。</p><ul><li>見出しの順序を飛ばしすぎない</li><li>文字色と背景色の差を十分に取る</li><li>キーボードだけでもリンクやボタンを操作できる</li><li>フォームにはlabelを関連付ける</li><li>画像には適切な代替テキストを付ける</li></ul><div class="warning-box"><strong>画像・文章の権利に注意</strong><p>インターネット上の画像や文章を無断で転載しないでください。自分で撮影した画像、利用条件が明確な素材、許諾を得た素材を使用し、必要なクレジット表記を確認しましょう。</p></div>
-<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
-</section>
-<section class="lesson-section" id="section6">
-<div class="section-heading"><span class="section-number">6</span><h2>テスト・修正・公開前チェック</h2></div>
-<p>作ったら終わりではありません。複数の画面幅で確認し、リンク切れや表示崩れ、JavaScriptのエラーがないか調べます。</p><h3>公開前チェックリスト</h3><ul><li>すべてのリンクが正しいページに移動する</li><li>画像が正しく表示され、altが設定されている</li><li>スマートフォンでも横スクロールが発生しない</li><li>文字が小さすぎず、読みやすい</li><li>ボタンやメニューがキーボードでも操作できる</li><li>ブラウザの開発者ツールに重大なエラーがない</li><li>個人情報や秘密情報を誤って公開していない</li></ul><p>ブラウザの開発者ツールは、Windowsなら<kbd>F12</kbd>、Macなら<kbd>⌥</kbd> + <kbd>⌘</kbd> + <kbd>I</kbd>などで開けます（ブラウザによって異なります）。Consoleにエラーがないか、Networkでファイルが読み込めているか確認します。</p>
-<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
-</section>
-<section class="lesson-section" id="section7">
-<div class="section-heading"><span class="section-number">7</span><h2>GitHub PagesでWebサイトを公開する</h2></div>
-<p>GitHub Pagesは、GitHubリポジトリに置いたHTML・CSS・JavaScriptなどの静的ファイルをWebサイトとして公開できるサービスです。サーバー側で動くプログラムやデータベースを必要としないサイトに向いています。</p><ol class="step-list"><li><strong>GitHubにログインする</strong><p>第0章で作成したアカウントを使います。</p></li><li><strong>新しいリポジトリを作成する</strong><p>サイト用のリポジトリを作成し、公開範囲などを設定します。</p></li><li><strong>ファイルをアップロードする</strong><p>index.htmlがリポジトリの公開対象の場所にあることを確認します。フォルダ構成も保ちます。</p></li><li><strong>Pagesを有効にする</strong><p>リポジトリのSettingsからPagesを開き、公開元のブランチとフォルダを選択して保存します。</p></li><li><strong>公開URLを確認する</strong><p>Pagesの設定画面に表示されるURLへアクセスし、ページが表示されることを確認します。</p></li></ol><p>設定や画面の名称はGitHubの更新で変わることがあります。詳しい最新手順は公式ドキュメントを確認してください。</p><p><a href="https://docs.github.com/pages" target="_blank" rel="noopener noreferrer">GitHub Pages公式ドキュメント ↗</a></p><div class="note-box"><strong>公開時の注意</strong><p>GitHub Pagesで公開したファイルは、原則として誰でも閲覧できます。パスワード、APIキー、住所、電話番号などの非公開情報をアップロードしないでください。また、公開URLが検索エンジンに登録される可能性もあります。</p></div>
-<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
-</section>
-<section class="lesson-section" id="summary"><div class="section-heading"><span class="section-number">✓</span><h2>第4章のまとめ</h2></div>
-<div class="summary-list"><div><strong>基本を理解する</strong><span>サイトの目的と構成を考えられる</span></div><div><strong>コードを書ける</strong><span>HTML・CSS・JavaScriptを整理して作成できる</span></div><div><strong>仕組みを説明できる</strong><span>画像やリンクを適切に配置できる</span></div><div><strong>実際に使える</strong><span>アクセシビリティと著作権に配慮できる</span></div><div><strong>応用できる</strong><span>公開前のテストと修正ができる</span></div><div><strong>確認・改善できる</strong><span>GitHub Pagesで静的サイトを公開できる</span></div></div>
-<p>一度で覚えられなくても問題ありません。分からなくなったら該当する節に戻り、実際にコードを動かして確認しましょう。</p>
-</section>
-<section class="lesson-section" id="quiz"><div class="section-heading"><span class="section-number">?</span><h2>理解度チェック</h2></div><p>学んだ内容を確認しましょう。すべて回答してから採点してください。</p>
-<div class="quiz-question" data-answer="a">
-<span class="question-number">QUESTION 01</span>
-<h3>Webサイトの構成を考える段階で最初に決めるとよいことは？</h3>
-<label><input type="radio" name="q1" value="a"> 誰に何を伝えるサイトか</label>
-<label><input type="radio" name="q1" value="b"> CSSの細かな色番号</label>
-<label><input type="radio" name="q1" value="c"> 公開後のアクセス数</label>
-<p class="question-explanation">目的と対象者を明確にすると、必要な内容やページ構成を決めやすくなります。</p>
-</div>
-<div class="quiz-question" data-answer="b">
-<span class="question-number">QUESTION 02</span>
-<h3>CSSファイルをcssフォルダに置いた場合の読み込みパスは？</h3>
-<label><input type="radio" name="q2" value="a"> style.css</label>
-<label><input type="radio" name="q2" value="b"> css/style.css</label>
-<label><input type="radio" name="q2" value="c"> /script.js</label>
-<p class="question-explanation">index.htmlから見た相対パスでcss/style.cssと指定します。</p>
-</div>
-<div class="quiz-question" data-answer="c">
-<span class="question-number">QUESTION 03</span>
-<h3>画像の内容を伝えるために設定する属性は？</h3>
-<label><input type="radio" name="q3" value="a"> href</label>
-<label><input type="radio" name="q3" value="b"> src</label>
-<label><input type="radio" name="q3" value="c"> alt</label>
-<p class="question-explanation">alt属性は画像の代替テキストです。</p>
-</div>
-<div class="quiz-question" data-answer="a">
-<span class="question-number">QUESTION 04</span>
-<h3>GitHub Pagesに向いているサイトは？</h3>
-<label><input type="radio" name="q4" value="a"> HTML/CSS/JavaScriptで作られた静的サイト</label>
-<label><input type="radio" name="q4" value="b"> 常時データベース処理が必要なサービス</label>
-<label><input type="radio" name="q4" value="c"> 専用サーバーで動くゲームサーバー</label>
-<p class="question-explanation">GitHub Pagesは静的サイトの公開に適しています。</p>
-</div>
-<div class="quiz-question" data-answer="b">
-<span class="question-number">QUESTION 05</span>
-<h3>公開前に避けるべきことは？</h3>
-<label><input type="radio" name="q5" value="a"> スマートフォンで表示確認する</label>
-<label><input type="radio" name="q5" value="b"> APIキーやパスワードを公開リポジトリに置く</label>
-<label><input type="radio" name="q5" value="c"> リンク切れを確認する</label>
-<p class="question-explanation">秘密情報は公開リポジトリに絶対に含めないでください。</p>
-</div>
-<button class="primary-button" id="gradeButton" type="button">採点する</button><div class="quiz-result" id="quizResult" aria-live="polite"></div>
-</section>
-<div class="next-chapter"><span>NEXT STEP</span><h3>学習ロードマップに戻る</h3><p>学んだことを使って、次のステップへ進みましょう。</p><a class="next-label" href="index.html">次の章へ進む →</a></div>
-<footer class="chapter-footer"><p>KEEP LEARNING</p><h2>手を動かして、少しずつ身につけよう。</h2><p><a href="index.html">学習ロードマップに戻る</a></p></footer>
-</main></div>
-<script src="script.js"></script>
-</body></html>
+<title>オリジナルWebサイトを完成・公開しよう | はじめてのWeb制作</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="site-logo"><span class="logo-icon">&lt;/&gt;</span><span>はじめてのWeb制作</span></a><span class="header-label">BEGINNER'S WEB DEVELOPMENT</span><button class="menu-toggle" id="menuToggle" aria-label="目次を開く" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
+<div class="page-layout"><aside class="sidebar" id="sidebar"><div class="sidebar-inner"><p class="sidebar-heading">学習メニュー</p><a href="index.html" class="nav-link">トップページへ戻る</a><p class="nav-category">CHAPTER 04</p>
+<a href="#section1" class="nav-link">1. サイトを企画する</a>
+<a href="#section2" class="nav-link">2. ファイルを整理する</a>
+<a href="#section3" class="nav-link">3. ページをつなぐ</a>
+<a href="#section4" class="nav-link">4. アクセシビリティ</a>
+<a href="#section5" class="nav-link">5. 動作確認</a>
+<a href="#section6" class="nav-link">6. GitHubに登録</a>
+<a href="#section7" class="nav-link">7. GitHub Pagesで公開</a>
+<a href="#section8" class="nav-link">8. 更新とトラブル対応</a>
+<a href="#section9" class="nav-link">9. 最終課題</a><a href="#summary" class="nav-link">まとめ</a><a href="#quiz" class="nav-link">理解度チェック</a>
+<div class="sidebar-progress"><p>学習の進捗</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span id="progressText">0 / 9 完了</span></div></div></aside>
+<main class="main-content"><div class="breadcrumb"><a href="index.html">トップページ</a><span>›</span>第04章</div>
+<section class="chapter-intro" id="intro"><span class="chapter-number">CHAPTER 04</span><h1>オリジナルWebサイトを完成・公開しよう</h1><p class="chapter-lead">企画・設計から制作、動作確認、インターネットへの公開までを一通り体験します。ここがこの教材の最終課題です。</p><div class="chapter-meta"><span>📘 対象：初心者</span><span>⏱ 目安：約60〜90分</span><span>💻 パソコンを使用</span></div></section>
+<div class="learning-goal"><h2>この章のゴール</h2><p>章を終えるころには、次のことができるようになります。</p><ul><li>サイトの目的と構成を決められる</li><li>複数ページをリンクでつなげられる</li><li>公開前の確認ができる</li><li>GitHub Pagesで静的サイトを公開できる</li><li>公開後の更新や基本的な問題に対処できる</li></ul></div>
+<section class="lesson-section" id="section1"><div class="section-heading"><span class="section-number">1</span><h2>完成させるサイトを企画する</h2></div><p>最終課題では、自分が紹介したいテーマを一つ選び、複数の情報を整理したWebサイトを作ります。例：自己紹介、趣味の紹介、旅行記、おすすめの本、サークル紹介など。</p><h3>最初に決めること</h3><ul><li>誰に読んでほしいか（対象）</li><li>何を伝えたいか（目的）</li><li>どんな情報を載せるか（内容）</li><li>どのページが必要か（構成）</li></ul><p>最初から大規模にせず、トップページと詳細ページ1〜2枚程度から始めましょう。</p></section><section class="lesson-section" id="section2"><div class="section-heading"><span class="section-number">2</span><h2>サイト構成とファイルを整理する</h2></div><p>ページが増えたら、役割ごとにファイルを分けます。次のような構成を基本にします。</p><div class="code-card"><div class="code-header"><span>コード例</span><button class="copy-button" data-copy="site-tree" type="button">コピー</button></div><pre><code id="site-tree">my-website/\n├── index.html\n├── about.html\n├── style.css\n├── script.js\n└── images/\n    ├── profile.jpg\n    └── landscape.jpg</code></pre></div><p>トップページのファイル名は<code>index.html</code>にします。画像はimagesフォルダにまとめ、HTMLからは相対パスで参照します。</p><div class="warning-box"><strong>ファイル名の注意</strong><p>Web公開環境では大文字と小文字が区別されます。<code>Photo.jpg</code>と<code>photo.jpg</code>は別ファイルです。空白や日本語を避け、英小文字とハイフンを使うと管理しやすくなります。</p></div></section><section class="lesson-section" id="section3"><div class="section-heading"><span class="section-number">3</span><h2>複数ページをリンクでつなぐ</h2></div><p>同じサイト内のページは相対パスでリンクできます。</p><div class="code-card"><div class="code-header"><span>コード例</span><button class="copy-button" data-copy="internal-links" type="button">コピー</button></div><pre><code id="internal-links">&lt;nav&gt;\n  &lt;a href="index.html"&gt;トップ&lt;/a&gt;\n  &lt;a href="about.html"&gt;このサイトについて&lt;/a&gt;\n&lt;/nav&gt;</code></pre></div><p>画像やCSSも相対パスで指定します。別フォルダの画像なら<code>images/photo.jpg</code>、一つ上の階層なら<code>../</code>を使います。</p><p>すべてのページからトップページへ戻れるようにし、リンク切れがないか一つずつ確認しましょう。</p></section><section class="lesson-section" id="section4"><div class="section-heading"><span class="section-number">4</span><h2>アクセシビリティと読みやすさ</h2></div><p>できるだけ多くの人が情報を利用できるように配慮することをアクセシビリティといいます。</p><ul><li>見出しを順序立てて使い、ページ構造を伝える</li><li>意味のある画像には内容を説明するalt属性を付ける</li><li>文字と背景のコントラストを確保する</li><li>リンクの文言は「こちら」だけでなく行き先が分かるようにする</li><li>キーボードだけでも操作できるようにする</li><li>スマートフォンでも文字が小さすぎないようにする</li></ul><div class="code-card"><div class="code-header"><span>コード例</span><button class="copy-button" data-copy="accessible-img" type="button">コピー</button></div><pre><code id="accessible-img">&lt;img src="images/cafe.jpg" alt="窓際の席があるカフェの店内"&gt;\n&lt;a href="about.html"&gt;制作者プロフィールを読む&lt;/a&gt;</code></pre></div><p>装飾目的の画像は空のalt属性（<code>alt=""</code>）にする場合があります。</p></section><section class="lesson-section" id="section5"><div class="section-heading"><span class="section-number">5</span><h2>公開前の動作確認</h2></div><p>公開前に、次の項目を確認します。</p><ul><li>すべてのページが開ける</li><li>内部リンク・外部リンクが正しい</li><li>画像が表示され、alt属性が設定されている</li><li>スマートフォン幅で横にはみ出さない</li><li>誤字や不要な文章がない</li><li>ブラウザの開発者ツールに重大なエラーがない</li></ul><p>ブラウザでHTMLを直接開く方法でも確認できます。JavaScriptのエラーは開発者ツールのConsoleで確認できます。</p><div class="note-box"><strong>公開後も修正できる</strong><p>最初から完璧を目指す必要はありません。まず公開し、表示を確認して改善する流れを身につけましょう。</p></div></section><section class="lesson-section" id="section6"><div class="section-heading"><span class="section-number">6</span><h2>GitHubにリポジトリを作る</h2></div><p>GitHubはソースコードを保存・共有できるサービスです。GitHub Pagesを使うと、HTML・CSS・JavaScriptなどの静的サイトを公開できます。</p><ol class="step-list"><li><strong>GitHubにログイン</strong><p>アカウントがなければ公式サイトで作成します。</p></li><li><strong>新しいリポジトリを作成</strong><p>画面のNewからリポジトリを作り、名前を入力します。公開教材・個人サイトならPublicを選べます。</p></li><li><strong>ファイルをアップロード</strong><p>Add fileからUpload filesを選び、index.html、CSS、JS、画像をアップロードして変更を確定します。</p></li><li><strong>ファイル構成を確認</strong><p>index.htmlがリポジトリのトップ階層にあることを確認します。</p></li></ol><p>まずはブラウザ上でファイルをアップロードする方法で十分です。Gitのコマンド操作は、必要になってから学べます。</p><p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub公式サイトを開く</a></p></section><section class="lesson-section" id="section7"><div class="section-heading"><span class="section-number">7</span><h2>GitHub Pagesで公開する</h2></div><p>GitHub Pagesはリポジトリ内の静的ファイルをWebサイトとして公開する機能です。</p><ol class="step-list"><li><strong>Settingsを開く</strong><p>対象リポジトリのSettingsを開きます。</p></li><li><strong>Pagesを選択</strong><p>左側メニューのPagesを開きます。</p></li><li><strong>公開元を設定</strong><p>Build and deploymentでDeploy from a branchを選び、公開したいブランチ（通常はmain）とフォルダ（通常は/(root)）を指定してSaveします。</p></li><li><strong>公開URLを確認</strong><p>Pagesの画面に表示されるURLを開きます。反映には数分かかる場合があります。</p></li></ol><p>ユーザーサイトのURLは通常<code>https://ユーザー名.github.io/リポジトリ名/</code>の形式です。設定画面に表示されたURLを使ってください。</p><div class="warning-box"><strong>GitHub Pagesでできないこと</strong><p>PHPやRubyなどのサーバー側プログラム、データベース処理はそのまま動きません。HTML・CSS・ブラウザ上のJavaScriptで動く静的サイト向けです。</p></div><p><a href="https://docs.github.com/ja/pages" target="_blank" rel="noopener noreferrer">GitHub Pages公式ドキュメント</a></p></section><section class="lesson-section" id="section8"><div class="section-heading"><span class="section-number">8</span><h2>更新・トラブル対応</h2></div><p>公開後にファイルを変更してGitHubへ反映すると、サイトも更新されます。表示が変わらないときはブラウザの再読み込みやキャッシュの削除を試してください。</p><div class="trouble-item"><strong>404 / ページが見つからない</strong><p>index.htmlの場所、ファイル名、公開ブランチ、Pagesの設定を確認します。</p></div><div class="trouble-item"><strong>画像だけ表示されない</strong><p>画像ファイルがアップロードされているか、srcのパスと大文字・小文字が一致しているか確認します。</p></div><div class="trouble-item"><strong>CSSが反映されない</strong><p>linkのhref、CSSファイル名、保存・アップロード漏れを確認します。強制再読み込みも試します。</p></div><div class="trouble-item"><strong>JavaScriptが動かない</strong><p>scriptのsrc、要素のid、Consoleのエラーメッセージを確認します。</p></div></section><section class="lesson-section" id="section9"><div class="section-heading"><span class="section-number">9</span><h2>最終課題：オリジナルサイトを公開する</h2></div><p>これまで学んだHTML・CSS・JavaScriptを組み合わせ、テーマに沿ったサイトを制作して公開します。</p><div class="homework-card"><span class="homework-label">FINAL PROJECT</span><h3>制作要件</h3><ul><li>トップページ（index.html）を作る</li><li>見出し・段落・画像・リンクを適切に使う</li><li>CSSで色・余白・レイアウトを整える</li><li>スマートフォンでも読みやすくする</li><li>JavaScriptの機能を1つ以上追加する</li><li>GitHub Pagesで公開する</li></ul><h4>機能の例</h4><p>メニューの開閉、文字サイズ変更、画像ギャラリー、簡単なクイズ、入力フォームのチェックなど。</p></div><h3>提出前チェックリスト</h3><ul><li>ページの目的が分かる</li><li>リンクと画像が正しく動く</li><li>スマートフォンで表示できる</li><li>HTML・CSS・JavaScriptを分けて管理している</li><li>公開URLを他の人が開ける</li></ul><p>完成したら、友人などに実際に使ってもらい、分かりにくい箇所を改善してみましょう。</p></section>
+<section class="lesson-section" id="summary"><div class="section-heading"><span class="section-number">✓</span><h2>この章のまとめ</h2></div><ul><li>最初に目的・対象・掲載内容を決める</li><li>ページ・画像・CSS・JSを整理して配置する</li><li>アクセシビリティとスマートフォン表示を確認する</li><li>GitHubにファイルを保存し、Pagesで公開する</li><li>公開後も確認・修正を繰り返す</li></ul><h3>学習完了チェック</h3><p>できるようになった項目にチェックを入れましょう。</p><label class="check-item"><input class="progress-check" type="checkbox"><span>サイトのテーマと構成を決めた</span></label><label class="check-item"><input class="progress-check" type="checkbox"><span>複数ページとリンクを作った</span></label><label class="check-item"><input class="progress-check" type="checkbox"><span>スマートフォン表示を確認した</span></label><label class="check-item"><input class="progress-check" type="checkbox"><span>GitHubにファイルをアップロードした</span></label><label class="check-item"><input class="progress-check" type="checkbox"><span>GitHub Pagesで公開URLを確認した</span></label></section>
+<section class="lesson-section" id="quiz"><div class="section-heading"><span class="section-number">?</span><h2>理解度チェック</h2></div><p>全問回答してから採点してください。</p><div class="quiz-question" data-answer="1"><span class="question-number">QUESTION 1</span><h3>GitHub Pagesで主に公開できるものは？</h3><label><input type="radio" name="q1" value="1"> 静的Webサイト</label><label><input type="radio" name="q1" value="2"> PHPのサーバー処理</label><label><input type="radio" name="q1" value="3"> データベースそのもの</label></div><div class="quiz-question" data-answer="2"><span class="question-number">QUESTION 2</span><h3>トップページの標準的なファイル名は？</h3><label><input type="radio" name="q2" value="1"> top.txt</label><label><input type="radio" name="q2" value="2"> index.html</label><label><input type="radio" name="q2" value="3"> main.css</label></div><div class="quiz-question" data-answer="1"><span class="question-number">QUESTION 3</span><h3>画像が表示されないとき最初に確認するものは？</h3><label><input type="radio" name="q3" value="1"> 画像のパスとファイル名</label><label><input type="radio" name="q3" value="2"> パソコンの音量</label><label><input type="radio" name="q3" value="3"> キーボード配列</label></div><div class="quiz-question" data-answer="3"><span class="question-number">QUESTION 4</span><h3>画像の内容を伝える属性は？</h3><label><input type="radio" name="q4" value="1"> href</label><label><input type="radio" name="q4" value="2"> src</label><label><input type="radio" name="q4" value="3"> alt</label></div><div class="quiz-question" data-answer="2"><span class="question-number">QUESTION 5</span><h3>GitHub Pagesでそのまま実行できないものは？</h3><label><input type="radio" name="q5" value="1"> CSS</label><label><input type="radio" name="q5" value="2"> PHPのサーバー側処理</label><label><input type="radio" name="q5" value="3"> ブラウザ上のJavaScript</label></div><button class="primary-button" id="gradeButton" type="button">採点する</button><div class="quiz-result" id="quizResult" aria-live="polite"></div></section>
+<div class="next-chapter"><span>NEXT STEP</span><h3>NEXTオリジナルWebサイトを完成・公開しよう</h3><p>これでHTML・CSS・JavaScriptの基礎からWebサイトの公開までを学びました。</p><a class="next-label" href="index.html">次の章へ進む →</a></div>
+<div class="chapter-footer"><p>LEARNING COMPLETE</p><h2>お疲れさまでした！</h2><p>分からないところは、実際にコードを書きながら何度でも復習しましょう。</p><a href="index.html">教材トップへ戻る</a></div>
+</main></div><footer class="site-footer"><p>はじめてのWeb制作</p><span>初心者のためのWeb制作学習教材</span></footer><script src="script.js"></script></body></html>
