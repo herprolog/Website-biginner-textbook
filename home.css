@@ -983,3 +983,65 @@ a {
         text-align: center;
     }
 }
+
+
+/* 学習ロードマップ：章へのリンクを明確にする */
+.chapter-content h3 a,
+.chapter-content > a:not(.curriculum-action) {
+    color: var(--navy);
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+}
+
+.chapter-content h3 a:hover,
+.chapter-content > a:not(.curriculum-action):hover {
+    color: var(--primary);
+}
+
+.curriculum-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    margin-top: 14px;
+    padding: 0 18px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    position: relative;
+    z-index: 2;
+    transition: background .2s, transform .2s;
+}
+
+.curriculum-action:hover,
+.curriculum-action:focus-visible {
+    color: #fff;
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.curriculum-action:focus-visible,
+.chapter-content h3 a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .curriculum-item {
+        grid-template-columns: 38px minmax(0, 1fr);
+    }
+
+    .curriculum-item .chapter-arrow {
+        display: none;
+    }
+
+    .curriculum-action {
+        width: 100%;
+    }
+}
