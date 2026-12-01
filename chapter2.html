@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CSSでデザインしよう。初心者向けに基礎から実践まで学びます。">
+<title>第2章 CSSでデザインしよう | はじめてのWeb制作</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a href="index.html" class="site-logo"><span class="logo-icon">&lt;/&gt;</span><span>はじめてのWeb制作</span></a>
+<span class="header-label">BEGINNER'S WEB DEVELOPMENT</span>
+<button class="menu-toggle" id="menuToggle" aria-label="目次を開く" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<div class="page-layout">
+<aside class="sidebar" id="sidebar"><div class="sidebar-inner">
+<p class="sidebar-heading">学習メニュー</p><a href="index.html" class="nav-link">トップページへ戻る</a>
+<p class="nav-category">CHAPTER 02</p>
+<a href="#intro" class="nav-link active">第2章の概要</a>
+<a href="#section1" class="nav-link">1. CSSとは何か・HTMLとの役割分担</a>
+            <a href="#section2" class="nav-link">2. セレクタ・プロパティ・値</a>
+            <a href="#section3" class="nav-link">3. 文字・色・背景をデザインする</a>
+            <a href="#section4" class="nav-link">4. ボックスモデルと余白</a>
+            <a href="#section5" class="nav-link">5. レイアウト：display・Flexbox・Grid</a>
+            <a href="#section6" class="nav-link">6. スマートフォン対応（レスポンシブデザイン）</a>
+            <a href="#section7" class="nav-link">7. 実践：自己紹介ページを装飾する</a>
+<a href="#summary" class="nav-link">まとめ</a><a href="#quiz" class="nav-link">理解度チェック</a>
+<div class="sidebar-progress"><p>学習の進捗</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span id="progressText">0 / 7 完了</span></div>
+</div></aside>
+<main class="main-content">
+<div class="breadcrumb"><a href="index.html">トップページ</a><span>›</span>第2章</div>
+<section class="chapter-intro" id="intro"><span class="chapter-number">CHAPTER 02</span><h1>CSSでデザインしよう</h1><p class="chapter-lead">HTMLで作ったページに色・文字・余白・レイアウトを加え、パソコンでもスマートフォンでも読みやすいデザインに仕上げます。</p>
+<div class="chapter-meta"><span>📘 対象：初心者</span><span>⏱ 目安：約90分</span><span>💻 パソコンを使用</span></div></section>
+<div class="learning-goal"><h2>この章のゴール</h2><p>章を終えるころには、次のことができるようになります。</p><ul><li>CSSの役割とHTMLとの違いを説明できる</li><li>セレクタを使ってHTML要素を選択できる</li><li>文字・色・背景・余白を指定できる</li><li>FlexboxとGridでレイアウトを作れる</li><li>メディアクエリでスマートフォンに対応できる</li><li>既存のHTMLページをCSSで装飾できる</li></ul></div>
+<section class="lesson-section" id="section1">
+<div class="section-heading"><span class="section-number">1</span><h2>CSSとは何か・HTMLとの役割分担</h2></div>
+<p>CSS（Cascading Style Sheets）は、HTMLで作ったページの見た目を整える言語です。HTMLが文章や画像の意味・構造を担当し、CSSは色・文字・余白・配置を担当します。</p><div class="technology-list"><div class="technology-item html-tech"><strong>HTML</strong><span>何が書かれているか・構造</span></div><div class="technology-item css-tech"><strong>CSS</strong><span>どのように見せるか・装飾</span></div><div class="technology-item js-tech"><strong>JavaScript</strong><span>どのように動くか・機能</span></div></div><p>CSSはHTMLファイルに直接書くこともできますが、基本的には別ファイル（例：<code>style.css</code>）に分けて管理します。</p><div class="code-card"><div class="code-header"><span>HTML</span><button class="copy-button" data-copy="css-link" type="button">コピー</button></div><pre><code id="css-link">&lt;link rel="stylesheet" href="style.css"&gt;</code></pre></div><p>この行をHTMLの<code>&lt;head&gt;</code>内に書くと、同じフォルダにあるCSSファイルが読み込まれます。ファイル名や場所が違う場合は、実際の構成に合わせて変更してください。</p>
+<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
+</section>
+<section class="lesson-section" id="section2">
+<div class="section-heading"><span class="section-number">2</span><h2>セレクタ・プロパティ・値</h2></div>
+<p>CSSの基本は「どの要素に（セレクタ）」「何を（プロパティ）」「どうするか（値）」です。</p><div class="code-card"><div class="code-header"><span>CSS</span><button class="copy-button" data-copy="css-rule" type="button">コピー</button></div><pre><code id="css-rule">p {
+  color: #333333;
+  font-size: 16px;
+}</code></pre></div><ul><li><strong>セレクタ：</strong><code>p</code>。対象にするHTML要素</li><li><strong>プロパティ：</strong><code>color</code>や<code>font-size</code>。変更する項目</li><li><strong>値：</strong><code>#333333</code>や<code>16px</code>。設定する内容</li></ul><h3>よく使うセレクタ</h3><div class="table-wrap"><table><thead><tr><th>書き方</th><th>対象</th><th>HTML例</th></tr></thead><tbody><tr><td><code>p</code></td><td>すべてのp要素</td><td><code>&lt;p&gt;</code></td></tr><tr><td><code>.note</code></td><td>class="note"の要素</td><td><code>&lt;p class="note"&gt;</code></td></tr><tr><td><code>#main</code></td><td>id="main"の要素</td><td><code>&lt;main id="main"&gt;</code></td></tr><tr><td><code>nav a</code></td><td>nav内にあるa要素</td><td><code>&lt;nav&gt;&lt;a&gt;</code></td></tr></tbody></table></div><p>classは複数の要素に同じデザインを適用したいとき、idはページ内で一つの要素を識別したいときに使います。同じidを複数の要素に付けないようにしましょう。</p>
+<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
+</section>
+<section class="lesson-section" id="section3">
+<div class="section-heading"><span class="section-number">3</span><h2>文字・色・背景をデザインする</h2></div>
+<p>文字の大きさ、太さ、色、背景色を調整してみましょう。色は色名、RGB、16進数などで指定できます。</p><div class="code-card"><div class="code-header"><span>CSS</span><button class="copy-button" data-copy="css-text" type="button">コピー</button></div><pre><code id="css-text">.title {
+  color: #174ea6;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.notice {
+  background-color: #eef5ff;
+  color: #243b53;
+}</code></pre></div><p><code>font-size</code>は文字サイズ、<code>font-weight</code>は太さ、<code>text-align</code>は文字の揃え方です。色の組み合わせは、文字と背景のコントラストを確保し、読みやすさを優先しましょう。</p><h3>サイズの単位</h3><ul><li><code>px</code>：ピクセル。細かな固定サイズに使う</li><li><code>rem</code>：ルート要素の文字サイズを基準にする。文字や余白に便利</li><li><code>%</code>：親要素などに対する割合</li><li><code>vw</code> / <code>vh</code>：画面幅・高さに対する割合</li></ul><p>文字サイズや余白には、画面設定に応じて拡大縮小しやすい<code>rem</code>も活用しましょう。</p>
+<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
+</section>
+<section class="lesson-section" id="section4">
+<div class="section-heading"><span class="section-number">4</span><h2>ボックスモデルと余白</h2></div>
+<p>HTMLの要素は基本的に四角い領域（ボックス）として配置されます。ボックスモデルは内側からコンテンツ、padding、border、marginの順です。</p><div class="diagram-card"><div class="diagram-label">BOX MODEL</div><div style="padding:18px;background:#fef3c7;border:2px dashed #d97706;text-align:center"><strong>margin（外側の余白）</strong><div style="padding:16px;background:#dbeafe;border:2px solid #2563eb;margin-top:10px"><strong>border（境界線）</strong><div style="padding:16px;background:#dcfce7;margin-top:10px"><strong>padding（内側の余白）</strong><div style="padding:14px;background:white;margin-top:10px">content（内容）</div></div></div></div></div><div class="code-card"><div class="code-header"><span>CSS</span><button class="copy-button" data-copy="css-box" type="button">コピー</button></div><pre><code id="css-box">.card {
+  width: 300px;
+  padding: 20px;
+  border: 1px solid #cccccc;
+  margin: 24px auto;
+  box-sizing: border-box;
+}</code></pre></div><p><code>padding</code>は内容と境界線の間、<code>margin</code>は要素の外側の余白です。<code>box-sizing: border-box</code>を使うと、指定したwidthにpaddingとborderを含めて計算できます。多くのサイトで次の設定が使われます。</p><div class="code-card"><div class="code-header"><span>CSS</span><button class="copy-button" data-copy="css-sizing" type="button">コピー</button></div><pre><code id="css-sizing">*, *::before, *::after {
+  box-sizing: border-box;
+}</code></pre></div>
+<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
+</section>
+<section class="lesson-section" id="section5">
+<div class="section-heading"><span class="section-number">5</span><h2>レイアウト：display・Flexbox・Grid</h2></div>
+<p>要素の並べ方は<code>display</code>で指定します。文章のように縦に並べる通常の流れに加え、FlexboxやGridを使うと複雑な配置も作れます。</p><h3>Flexbox：一方向に並べる</h3><div class="code-card"><div class="code-header"><span>CSS</span><button class="copy-button" data-copy="css-flex" type="button">コピー</button></div><pre><code id="css-flex">.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}</code></pre></div><p><code>justify-content</code>は主軸方向、<code>align-items</code>は交差軸方向の揃え方です。<code>gap</code>で要素間の余白を指定できます。</p><h3>Grid：行と列で配置する</h3><div class="code-card"><div class="code-header"><span>CSS</span><button class="copy-button" data-copy="css-grid" type="button">コピー</button></div><pre><code id="css-grid">.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}</code></pre></div><p><code>1fr</code>は利用可能な幅を分ける単位です。カード一覧のように複数列を作るときに便利です。幅が狭い画面では列数を減らすようにします。</p>
+<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
+</section>
+<section class="lesson-section" id="section6">
+<div class="section-heading"><span class="section-number">6</span><h2>スマートフォン対応（レスポンシブデザイン）</h2></div>
+<p>Webサイトはスマートフォン、タブレット、パソコンなど異なる画面幅で閲覧されます。画面幅に応じてレイアウトを調整する考え方をレスポンシブデザインといいます。</p><p>HTMLのheadにviewport設定が必要です。</p><div class="code-card"><div class="code-header"><span>HTML</span><button class="copy-button" data-copy="viewport-code" type="button">コピー</button></div><pre><code id="viewport-code">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre></div><p>CSSのメディアクエリで画面幅に応じたスタイルを指定します。</p><div class="code-card"><div class="code-header"><span>CSS</span><button class="copy-button" data-copy="media-code" type="button">コピー</button></div><pre><code id="media-code">.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}</code></pre></div><p>最初からスマートフォンの幅でも確認し、横スクロールが発生しないか、文字やボタンが小さすぎないかを確かめましょう。</p>
+<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
+</section>
+<section class="lesson-section" id="section7">
+<div class="section-heading"><span class="section-number">7</span><h2>実践：自己紹介ページを装飾する</h2></div>
+<p>第1章で作った自己紹介ページにCSSを適用します。HTMLと同じフォルダに<code>style.css</code>を作り、HTMLのheadに読み込み設定を追加してください。</p><div class="code-card"><div class="code-header"><span>CSS</span><button class="copy-button" data-copy="practice-css" type="button">コピー</button></div><pre><code id="practice-css">body {
+  margin: 0;
+  padding: 32px 16px;
+  background: #f4f7fb;
+  color: #243044;
+  font-family: sans-serif;
+  line-height: 1.8;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px;
+  background: white;
+  border-radius: 16px;
+}
+
+h1 {
+  color: #174ea6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+a {
+  color: #175fc1;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 20px;
+  }
+}</code></pre></div><h3>確認すること</h3><ul><li>背景色と文字色が変わったか</li><li>本文が中央に配置され、横に広がりすぎていないか</li><li>画像が画面からはみ出していないか</li><li>ブラウザの幅を狭くしても読めるか</li></ul><div class="practice-banner"><span>PRACTICE</span><strong>自分の好みに合わせてデザインを変えよう</strong><p>色、文字サイズ、余白、角丸などを少しずつ変更し、変更前と変更後を比べてみましょう。</p></div>
+<label class="check-item"><input type="checkbox" class="progress-check"><span>この項目を理解し、実際に試しました</span></label>
+</section>
+<section class="lesson-section" id="summary"><div class="section-heading"><span class="section-number">✓</span><h2>第2章のまとめ</h2></div>
+<div class="summary-list"><div><strong>基本を理解する</strong><span>CSSの役割とHTMLとの違いを説明できる</span></div><div><strong>コードを書ける</strong><span>セレクタを使ってHTML要素を選択できる</span></div><div><strong>仕組みを説明できる</strong><span>文字・色・背景・余白を指定できる</span></div><div><strong>実際に使える</strong><span>FlexboxとGridでレイアウトを作れる</span></div><div><strong>応用できる</strong><span>メディアクエリでスマートフォンに対応できる</span></div><div><strong>確認・改善できる</strong><span>既存のHTMLページをCSSで装飾できる</span></div></div>
+<p>一度で覚えられなくても問題ありません。分からなくなったら該当する節に戻り、実際にコードを動かして確認しましょう。</p>
+</section>
+<section class="lesson-section" id="quiz"><div class="section-heading"><span class="section-number">?</span><h2>理解度チェック</h2></div><p>学んだ内容を確認しましょう。すべて回答してから採点してください。</p>
+<div class="quiz-question" data-answer="a">
+<span class="question-number">QUESTION 01</span>
+<h3>CSSの主な役割はどれでしょう？</h3>
+<label><input type="radio" name="q1" value="a"> Webページの見た目を整える</label>
+<label><input type="radio" name="q1" value="b"> データベースを管理する</label>
+<label><input type="radio" name="q1" value="c"> Webページの文章を保存する</label>
+<p class="question-explanation">CSSは色、文字、余白、配置など見た目を担当します。</p>
+</div>
+<div class="quiz-question" data-answer="b">
+<span class="question-number">QUESTION 02</span>
+<h3>class="note"の要素を選択するCSSはどれでしょう？</h3>
+<label><input type="radio" name="q2" value="a"> #note</label>
+<label><input type="radio" name="q2" value="b"> .note</label>
+<label><input type="radio" name="q2" value="c"> note()</label>
+<p class="question-explanation">classセレクタはドット（.）から始めます。</p>
+</div>
+<div class="quiz-question" data-answer="b">
+<span class="question-number">QUESTION 03</span>
+<h3>要素の内側の余白を指定するプロパティは？</h3>
+<label><input type="radio" name="q3" value="a"> margin</label>
+<label><input type="radio" name="q3" value="b"> padding</label>
+<label><input type="radio" name="q3" value="c"> border</label>
+<p class="question-explanation">paddingは内容とborderの間の余白です。</p>
+</div>
+<div class="quiz-question" data-answer="a">
+<span class="question-number">QUESTION 04</span>
+<h3>要素を横方向に並べるために使える指定は？</h3>
+<label><input type="radio" name="q4" value="a"> display: flex</label>
+<label><input type="radio" name="q4" value="b"> font-size: flex</label>
+<label><input type="radio" name="q4" value="c"> position: text</label>
+<p class="question-explanation">Flexboxは要素を一方向に並べるレイアウト方法です。</p>
+</div>
+<div class="quiz-question" data-answer="b">
+<span class="question-number">QUESTION 05</span>
+<h3>画面幅に応じてCSSを切り替える仕組みは？</h3>
+<label><input type="radio" name="q5" value="a"> リンク</label>
+<label><input type="radio" name="q5" value="b"> メディアクエリ</label>
+<label><input type="radio" name="q5" value="c"> 拡張子</label>
+<p class="question-explanation">@mediaを使って画面幅などの条件ごとにCSSを指定します。</p>
+</div>
+<button class="primary-button" id="gradeButton" type="button">採点する</button><div class="quiz-result" id="quizResult" aria-live="polite"></div>
+</section>
+<div class="next-chapter"><span>NEXT STEP</span><h3>CSSの基本を身につけよう</h3><p>学んだことを使って、次のステップへ進みましょう。</p><a class="next-label" href="chapter3.html">次の章へ進む →</a></div>
+<footer class="chapter-footer"><p>KEEP LEARNING</p><h2>手を動かして、少しずつ身につけよう。</h2><p><a href="index.html">学習ロードマップに戻る</a></p></footer>
+</main></div>
+<script src="script.js"></script>
+</body></html>
